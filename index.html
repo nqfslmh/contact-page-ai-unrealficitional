@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0f1c">
+<meta name="format-detection" content="telephone=no">
+<title>Australia Future Estate Service · 联系方式</title>
+<style>
+  :root{
+    --bg:#0a0f1c;
+    --line:rgba(255,255,255,.09);
+    --card:rgba(255,255,255,.045);
+    --text:#eaf0ff;
+    --muted:#94a3b8;
+    --gold:#f0b83f;
+    --green:#25d366;
+    --blue:#4a9eff;
+    --red:#ff4d4f;
+    --fb:#1877f2;
+    --wx:#07c160;
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--text);
+    min-height:100vh;
+    padding:26px 16px calc(38px + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(900px 520px at 50% -12%, rgba(74,158,255,.20), transparent 62%),
+      radial-gradient(700px 420px at 88% 108%, rgba(240,184,63,.13), transparent 62%),
+      var(--bg);
+    background-attachment:fixed;
+  }
+  .wrap{max-width:620px;margin:0 auto;}
+
+  /* ---------- 头部 ---------- */
+  .hero{text-align:center;padding:8px 0 22px;}
+  .logo{
+    width:66px;height:66px;margin:0 auto 14px;border-radius:20px;
+    display:grid;place-items:center;
+    font-weight:800;font-size:24px;letter-spacing:1px;color:#0a0f1c;
+    background:linear-gradient(145deg,#ffd873,#e0a020);
+    box-shadow:0 10px 30px rgba(240,184,63,.30), inset 0 1px 0 rgba(255,255,255,.6);
+  }
+  h1{
+    font-size:19px;line-height:1.35;margin:0 0 6px;
+    font-weight:700;letter-spacing:.2px;
+  }
+  .sub{font-size:13px;color:var(--muted);margin:0;letter-spacing:.4px;}
+
+  /* ---------- 卡片 ---------- */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:8px;
+    margin-bottom:16px;
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+  }
+  .card-title{
+    display:flex;align-items:center;gap:8px;
+    font-size:12px;font-weight:600;letter-spacing:1.4px;
+    text-transform:uppercase;color:var(--muted);
+    padding:12px 12px 8px;
+    margin:0;
+  }
+  .card-title .dot{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--blue);box-shadow:0 0 10px rgba(74,158,255,.9);
+  }
+  .card-title .dot.cn{background:var(--gold);box-shadow:0 0 10px rgba(240,184,63,.9);}
+
+  /* ---------- 条目 ---------- */
+  .item{
+    display:flex;align-items:center;gap:13px;width:100%;
+    padding:12px;border-radius:13px;
+    text-align:left;text-decoration:none;
+    color:inherit;font:inherit;background:none;border:none;cursor:pointer;
+    transition:background .18s ease, transform .12s ease;
+  }
+  .item + .item{margin-top:2px;}
+  .item:hover{background:rgba(255,255,255,.06);}
+  .item:active{transform:scale(.985);background:rgba(255,255,255,.09);}
+
+  .ico{
+    width:42px;height:42px;flex:none;border-radius:13px;
+    display:grid;place-items:center;
+    background:rgba(255,255,255,.07);
+    color:#cbd5e1;
+  }
+  .ico svg{width:20px;height:20px;}
+  .glyph{font-size:17px;font-weight:800;line-height:1;}
+
+  .ico.phone {color:var(--gold); background:rgba(240,184,63,.15);}
+  .ico.mail  {color:var(--blue); background:rgba(74,158,255,.15);}
+  .ico.wa    {color:var(--green);background:rgba(37,211,102,.15);}
+  .ico.x     {color:#e2e8f0;      background:rgba(255,255,255,.10);}
+  .ico.yt    {color:var(--red);   background:rgba(255,77,79,.15);}
+  .ico.fb    {color:var(--fb);    background:rgba(24,119,242,.16);}
+  .ico.tt    {color:#25f4ee;      background:rgba(37,244,238,.13);}
+  .ico.wx    {color:var(--wx);    background:rgba(7,193,96,.15);}
+
+  .body{flex:1;min-width:0;}
+  .k{display:block;font-size:11.5px;letter-spacing:.6px;color:var(--muted);margin-bottom:3px;}
+  .v{
+    display:block;font-size:15.5px;font-weight:600;line-height:1.35;
+    word-break:break-word;letter-spacing:.2px;
+  }
+  .copy-ic{flex:none;color:var(--muted);opacity:.6;}
+  .copy-ic svg{width:17px;height:17px;display:block;}
+
+  /* ---------- 页脚 ---------- */
+  footer{
+    text-align:center;font-size:11.5px;color:rgba(148,163,184,.65);
+    line-height:1.7;padding:10px 12px 0;letter-spacing:.3px;
+  }
+
+  /* ---------- 提示 ---------- */
+  #toast{
+    position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));
+    transform:translate(-50%,14px);
+    background:rgba(20,28,46,.96);
+    border:1px solid rgba(255,255,255,.14);
+    color:#eaf0ff;font-size:13px;padding:10px 18px;border-radius:999px;
+    box-shadow:0 12px 34px rgba(0,0,0,.5);
+    opacity:0;pointer-events:none;transition:all .25s ease;z-index:99;
+    max-width:88vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0);}
+
+  @media (max-width:360px){
+    .v{font-size:14.5px;}
+    .ico{width:38px;height:38px;border-radius:12px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="logo">AF</div>
+    <h1>Australia Future Estate Service</h1>
+    <p class="sub">澳大利亚未来房产服务 · 联系方式</p>
+  </header>
+
+  <!-- ========== 澳洲 / 国际 ========== -->
+  <section class="card">
+    <h2 class="card-title"><span class="dot"></span>Australia &amp; International</h2>
+
+    <a class="item" href="tel:+06100263319314">
+      <span class="ico phone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </span>
+      <span class="body">
+        <span class="k">电话 · Phone</span>
+        <span class="v">+061 002-6331-9314</span>
+      </span>
+    </a>
+
+    <button class="item" type="button" data-copy="Aus_Future_RE_Lim">
+      <span class="ico wa">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </span>
+      <span class="body">
+        <span class="k">WhatsApp</span>
+        <span class="v">Aus_Future_RE_Lim</span>
+      </span>
+      <span class="copy-ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      </span>
+    </button>
+
+    <button class="item" type="button" data-copy="Australia Future Estate Service">
+      <span class="ico x"><span class="glyph">𝕏</span></span>
+      <span class="body">
+        <span class="k">X (Twitter)</span>
+        <span class="v">Australia Future Estate Service</span>
+      </span>
+      <span class="copy-ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      </span>
+    </button>
+
+    <button class="item" type="button" data-copy="Canberra Future RE">
+      <span class="ico yt">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m10 9 5 3-5 3V9z"/></svg>
+      </span>
+      <span class="body">
+        <span class="k">YouTube</span>
+        <span class="v">Canberra Future RE</span>
+      </span>
+      <span class="copy-ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      </span>
+    </button>
+
+    <button class="item" type="button" data-copy="Australia Future Real Estates">
+      <span class="ico fb"><span class="glyph">f</span></span>
+      <span class="body">
+        <span class="k">Facebook</span>
+        <span class="v">Australia Future Real Estates</span>
+      </span>
+      <span class="copy-ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      </span>
+    </button>
+
+    <button class="item" type="button" data-copy="CBR Au REAL ESTATES Future">
+      <span class="ico tt">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/></svg>
+      </span>
+      <span class="body">
+        <span class="k">TikTok</span>
+        <span class="v">CBR Au REAL ESTATES Future</span>
+      </span>
+      <span class="copy-ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      </span>
+    </button>
+
+    <a class="item" href="mailto:customerservices@aufuturere.com">
+      <span class="ico mail">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+      </span>
+      <span class="body">
+        <span class="k">E-mail</span>
+        <span class="v">customerservices@aufuturere.com</span>
+      </span>
+    </a>
+  </section>
+
+  <!-- ========== 中国区销售 ========== -->
+  <section class="card">
+    <h2 class="card-title"><span class="dot cn"></span>China Selling · 中国区销售</h2>
+
+    <a class="item" href="tel:+8616363459764">
+      <span class="ico phone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </span>
+      <span class="body">
+        <span class="k">电话 · Phone</span>
+        <span class="v">+86 163 6345 9764</span>
+      </span>
+    </a>
+
+    <button class="item" type="button" data-copy="HK_Future_RE">
+      <span class="ico wx">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </span>
+      <span class="body">
+        <span class="k">微信 · WeChat</span>
+        <span class="v">HK_Future_RE</span>
+      </span>
+      <span class="copy-ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      </span>
+    </button>
+
+    <a class="item" href="tel:+8640061379146">
+      <span class="ico phone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </span>
+      <span class="body">
+        <span class="k">服务热线 · Services</span>
+        <span class="v">+86 400 6137 9146</span>
+      </span>
+    </a>
+  </section>
+
+  <footer>
+    Australia Future Estate Service<br>
+    本页面信息纯属虚构，仅用于演示
+  </footer>
+</div>
+
+<div id="toast"></div>
+
+<script>
+  var timer;
+  function toast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ t.classList.remove('show'); }, 1700);
+  }
+
+  document.querySelectorAll('[data-copy]').forEach(function(el){
+    el.addEventListener('click', function(){
+      var text = el.getAttribute('data-copy');
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function(){
+          toast('已复制：' + text);
+        }).catch(function(){ fallback(text); });
+      } else {
+        fallback(text);
+      }
+    });
+  });
+
+  function fallback(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); toast('已复制：' + text); }
+    catch(e){ toast('复制失败，请长按手动复制'); }
+    document.body.removeChild(ta);
+  }
+</script>
+</body>
+</html>
